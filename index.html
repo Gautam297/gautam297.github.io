@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gautam Gupta - Full Stack Developer Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Navigation */
+        nav {
+            background: #2c3e50;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h1 {
+            font-size: 1.5rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #3498db;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Sections */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .profile-img {
+            width: 100%;
+            max-width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            color: white;
+            margin: 0 auto;
+            overflow: hidden;
+            border: 5px solid white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .skill-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .skill-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .skill-card li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .skill-card li:last-child {
+            border-bottom: none;
+        }
+
+        /* Education Section */
+        .education-card {
+            background: white;
+            padding: 2rem;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .education-card h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-card .institution {
+            color: #667eea;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-card .date {
+            color: #7f8c8d;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        .project-info h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .tech-stack {
+            color: #667eea;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-info ul {
+            margin-top: 0.5rem;
+            padding-left: 1.2rem;
+        }
+
+        .project-info li {
+            margin-bottom: 0.3rem;
+            font-size: 0.95rem;
+        }
+
+        /* Certifications Section */
+        .cert-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .cert-item {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .cert-item h3 {
+            color: #2c3e50;
+            margin-bottom: 0.3rem;
+        }
+
+        .cert-item p {
+            color: #7f8c8d;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s, transform 0.2s;
+            cursor: pointer;
+        }
+
+        .contact-link:hover {
+            background: #764ba2;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .contact-link:active {
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            nav h1 {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <h1>Gautam Gupta</h1>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h2>Hello, I'm Gautam Gupta</h2>
+        <p>Full Stack Web Developer | Computer Science & Design Student</p>
+        <a href="#contact" class="btn">Get In Touch</a>
+    </div>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>About Me</h2>
+        <div class="about-content">
+            <div class="profile-img">
+                <span style="font-size: 8rem; font-weight: bold; color: white;">G</span>
+            </div>
+            <div>
+                <p style="font-size: 1.1rem; line-height: 1.8;">
+                    I'm a motivated Computer Science & Design undergraduate (graduating 2026) with hands-on experience in full-stack web development and real-time applications. I have a strong foundation in JavaScript, React.js, Node.js, and WebSockets, with practical exposure to building scalable, responsive, and user-centric applications.
+                </p>
+                <p style="font-size: 1.1rem; line-height: 1.8; margin-top: 1rem;">
+                    I'm passionate about solving real-world problems through clean code, efficient APIs, and intuitive UI/UX. Currently pursuing my B.Tech from Madhav Institute of Technology & Science, Gwalior, I'm actively building projects and seeking opportunities to contribute to innovative web and software development teams.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" style="background: #f8f9fa;">
+        <h2>Technical Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>Programming Languages</h3>
+                <ul>
+                    <li>C++</li>
+                    <li>Java</li>
+                    <li>Python</li>
+                    <li>JavaScript</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>Frontend Development</h3>
+                <ul>
+                    <li>HTML5 & CSS3</li>
+                    <li>React.js</li>
+                    <li>Responsive Design</li>
+                    <li>UI/UX Design</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>Backend Development</h3>
+                <ul>
+                    <li>Node.js</li>
+                    <li>RESTful APIs</li>
+                    <li>WebSockets</li>
+                    <li>Real-Time Applications</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>Tools & Platforms</h3>
+                <ul>
+                    <li>Git & GitHub</li>
+                    <li>VS Code</li>
+                    <li>MS Office</li>
+                    <li>API Integration</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <h2>Education</h2>
+        <div class="education-card">
+            <h3>B.Tech – Computer Science & Design</h3>
+            <div class="institution">Madhav Institute of Technology & Science, Gwalior</div>
+            <div class="date">Expected Graduation: 2026</div>
+            <p>Focused on full-stack development, data structures & algorithms, and software engineering principles.</p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+            <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px;">
+                <h4 style="color: #667eea; margin-bottom: 0.5rem;">JEE Mains 2022</h4>
+                <p style="font-size: 1.1rem; font-weight: bold;">88.9 Percentile</p>
+            </div>
+            <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px;">
+                <h4 style="color: #667eea; margin-bottom: 0.5rem;">Class XII - MP Board (2021)</h4>
+                <p style="font-size: 1.1rem; font-weight: bold;">Touchstone Higher Secondary School</p>
+            </div>
+            <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px;">
+                <h4 style="color: #667eea; margin-bottom: 0.5rem;">Class X - CBSE (2019)</h4>
+                <p style="font-size: 1.1rem; font-weight: bold;">Delhi Public School Malanpur</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" style="background: #f8f9fa;">
+        <h2>Featured Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-img">💬</div>
+                <div class="project-info">
+                    <h3>Mini Team Chat Application</h3>
+                    <div class="tech-stack">JavaScript | Node.js | WebSockets</div>
+                    <ul>
+                        <li>Developed a real-time chat application supporting multiple users and live message updates</li>
+                        <li>Implemented user presence (online/offline status)</li>
+                        <li>Designed backend logic to handle concurrent connections efficiently</li>
+                        <li>Responsive UI for cross-device compatibility</li>
+                    </ul>
+                    <div style="display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap;">
+                        <a href="https://github.com/Gautam297/team-chat-app" target="_blank" style="padding: 0.5rem 1.5rem; background: #2c3e50; color: white; text-decoration: none; border-radius: 5px; font-size: 0.9rem; transition: background 0.3s;">📂 GitHub Repo</a>
+                        <a href="https://team-chat-app-lemon.vercel.app" target="_blank" style="padding: 0.5rem 1.5rem; background: #667eea; color: white; text-decoration: none; border-radius: 5px; font-size: 0.9rem; transition: background 0.3s;">🚀 Live Demo</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img">🌤️</div>
+                <div class="project-info">
+                    <h3>Weather App with Clothing Suggestions</h3>
+                    <div class="tech-stack">JavaScript | Weather API | HTML | CSS</div>
+                    <ul>
+                        <li>Built a weather forecasting application with real-time, location-based data</li>
+                        <li>Designed smart logic to suggest suitable clothing based on temperature and weather conditions</li>
+                        <li>Focused on clean UI and usability for everyday users</li>
+                    </ul>
+                    <div style="display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap;">
+                        <a href="https://github.com/Gautam297/weather-app" target="_blank" style="padding: 0.5rem 1.5rem; background: #2c3e50; color: white; text-decoration: none; border-radius: 5px; font-size: 0.9rem; transition: background 0.3s;">📂 GitHub Repo</a>
+                        <a href="https://weather-app-two-puce-46.vercel.app" target="_blank" style="padding: 0.5rem 1.5rem; background: #667eea; color: white; text-decoration: none; border-radius: 5px; font-size: 0.9rem; transition: background 0.3s;">🚀 Live Demo</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img">🎗️</div>
+                <div class="project-info">
+                    <h3>Cancer Awareness & Support Website</h3>
+                    <div class="tech-stack">HTML | CSS | JavaScript</div>
+                    <ul>
+                        <li>Developed an informational platform to spread awareness about cancer and support resources</li>
+                        <li>Integrated contact forms and inspirational content for user engagement</li>
+                        <li>Ensured accessibility and responsive design with a compassionate UI approach</li>
+                    </ul>
+                    <div style="display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap;">
+                        <a href="https://github.com/Gautam297/cancer-awareness-site" target="_blank" style="padding: 0.5rem 1.5rem; background: #2c3e50; color: white; text-decoration: none; border-radius: 5px; font-size: 0.9rem; transition: background 0.3s;">📂 GitHub Repo</a>
+                        <a href="https://gautam297.github.io/cancer-awareness-site" target="_blank" style="padding: 0.5rem 1.5rem; background: #667eea; color: white; text-decoration: none; border-radius: 5px; font-size: 0.9rem; transition: background 0.3s;">🚀 Live Demo</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications">
+        <h2>Certifications</h2>
+        <div class="cert-list">
+            <div class="cert-item">
+                <h3>DSA & Java</h3>
+                <p>Coding Thinker</p>
+            </div>
+            <div class="cert-item">
+                <h3>C++ Programming</h3>
+                <p>ROM Computer Institute</p>
+            </div>
+            <div class="cert-item">
+                <h3>Basic Computer Course</h3>
+                <p>ROM Institute</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="background: #f8f9fa;">
+        <h2>Get In Touch</h2>
+        <div class="contact-content">
+            <p style="font-size: 1.2rem; margin-bottom: 2rem;">
+                I'm actively seeking internships and entry-level roles in web and software development. Let's connect and build something amazing together!
+            </p>
+            <div class="contact-links">
+                <a href="mailto:guptagautam297@gmail.com" class="contact-link">📧 Email Me</a>
+                <a href="https://github.com/Gautam297" class="contact-link" target="_blank" rel="noopener noreferrer">🔗 GitHub</a>
+                <a href="tel:+919285097844" class="contact-link">📞 Call Me</a>
+            </div>
+            <p style="margin-top: 2rem; color: #7f8c8d;">
+                📍 Based in Gwalior, Madhya Pradesh, India
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Gautam Gupta. All rights reserved.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Built with passion for web development 💻</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
